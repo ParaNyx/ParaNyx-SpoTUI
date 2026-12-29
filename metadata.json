@@ -1,0 +1,23 @@
+{
+  "name": "paranyx-spotui",
+  "tags": [
+    "theme",
+    "tui",
+    "terminal"
+  ],
+  "version": "3.0.1",
+  "authors": [
+    "ParaNyx",
+    "SkenS"
+  ],
+  "description": "ParaNyx's modified SpoTUI (based on upstream SpoTUI 3.0.0 by SkenS): search/playlist panels draw over the lyrics panel instead of closing it, expandable playlist/album search results, shuffle/repeat toggles in the custom bar, and the ParaNyx red look.",
+  "entries": {
+    "js": "theme.js",
+    "css": "user.css"
+  },
+  "hasMixins": false,
+  "dependencies": {
+    "stdlib": "^1.2.0"
+  },
+  "preview": "https://raw.githubusercontent.com/SkenSMasteR/SpoTUI/dba99b101cf4b2467f173042d7dfe13146bbc2bc/preview.gif"
+}
