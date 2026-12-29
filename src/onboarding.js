@@ -30,7 +30,7 @@ export function closeOnboardingPanel() {
 }
 export function openOnboardingPanel() {
     if (app.onboardingPanelOpen) return;
-    closeActivePanel();
+    closeActivePanel({ closeLyrics: true });
     app.onboardingPanelOpen = true;
     document.body.classList.add("spotui-onboarding-panel");
     const panel = document.getElementById("spotui-onboarding-panel");

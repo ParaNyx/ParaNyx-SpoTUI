@@ -1526,12 +1526,19 @@ body.spotui-standby .Root__now-playing-bar {
     display: none !important;
 }
 
-/* Search / playlist drawn over the lyrics panel: lyrics is taken out of
-   flex flow (absolute, behind) so the panel keeps its exact normal
-   in-flow geometry — same margins, same 8px gap above the footer input —
-   instead of being squeezed or shifted. */
+/* Panels drawn over the lyrics panel: lyrics is taken out of flex flow
+   (absolute, behind) so the panel keeps its exact normal in-flow geometry
+   — same margins, same 8px gap above the footer input — instead of being
+   squeezed or shifted. Covers search, playlist, help, about, queue,
+   add2list, theme and plugins. */
 body.spotui-lyrics-panel.spotui-search-panel #spotui-lyrics,
-body.spotui-lyrics-panel.spotui-playlist-panel #spotui-lyrics {
+body.spotui-lyrics-panel.spotui-playlist-panel #spotui-lyrics,
+body.spotui-lyrics-panel.spotui-help-panel #spotui-lyrics,
+body.spotui-lyrics-panel.spotui-about-panel #spotui-lyrics,
+body.spotui-lyrics-panel.spotui-queue-panel #spotui-lyrics,
+body.spotui-lyrics-panel.spotui-add2list-panel #spotui-lyrics,
+body.spotui-lyrics-panel.spotui-theme-panel #spotui-lyrics,
+body.spotui-lyrics-panel.spotui-plugins-panel #spotui-lyrics {
     position: absolute;
     inset: 0;
     height: auto !important;
@@ -1540,7 +1547,16 @@ body.spotui-lyrics-panel.spotui-playlist-panel #spotui-lyrics {
 }
 
 body.spotui-lyrics-panel.spotui-search-panel #spotui-search-panel,
-body.spotui-lyrics-panel.spotui-playlist-panel #spotui-playlist-panel {
+body.spotui-lyrics-panel.spotui-playlist-panel #spotui-playlist-panel,
+body.spotui-lyrics-panel.spotui-about-panel #spotui-about-panel,
+body.spotui-lyrics-panel.spotui-theme-panel #spotui-theme-panel,
+body.spotui-lyrics-panel.spotui-plugins-panel #spotui-plugins-panel {
+    background: var(--panel-bg-color, #000);
+}
+
+body.spotui-lyrics-panel.spotui-help-panel .spotui-help-fieldset,
+body.spotui-lyrics-panel.spotui-add2list-panel #spotui-add2list-list,
+body.spotui-lyrics-panel.spotui-queue-panel #spotui-queue-list {
     background: var(--panel-bg-color, #000);
 }
 `;

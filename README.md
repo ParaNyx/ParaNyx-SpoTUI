@@ -10,11 +10,13 @@ SpoTUI is a terminal-inspired theme for Spotify, built for Spicetify. This fork 
 
 ### Code changes (in `theme.js` / `src/`)
 
-- **Search / playlist draw over lyrics instead of closing it**
-  - `closeActivePanel({ keepLyrics: true })` in `src/panels.js` — the `search`, `playlist`/`list` commands (and `openPlaylistPanel`) leave the lyrics panel open underneath.
-  - CSS in `src/styles.js`: when lyrics + search/playlist are both open, the lyrics panel goes `position:absolute; inset:0; z-index:0` behind the foreground panel, so search/playlist keep their exact normal in-flow geometry (33vh top, 5vw sides, 8px above the footer input) instead of being squeezed or shifted.
-  - Layered `Esc` (`handleGlobalEsc`): `Esc` closes search/playlist first and leaves lyrics open; a second `Esc` then closes lyrics.
-  - Standby is unchanged from upstream (still closes panels).
+- **All panels draw over lyrics instead of closing it** (`search`, `playlist`/`list`, `help`, `about`, `queue`, `add2list`, `theme`, `plugins`)
+  - `closeActivePanel()` in `src/panels.js` now leaves lyrics open underneath by default; pass `{ closeLyrics: true }` only for explicit full closes (second `Esc`, `standby`, onboarding, DJ pane).
+  - CSS in `src/styles.js`: when lyrics and any of those panels are both open, the lyrics panel goes `position:absolute; inset:0; z-index:0` behind the foreground panel, so panels keep their exact normal in-flow geometry (33vh top, 5vw sides, 8px above the footer input) instead of being squeezed or shifted.
+  - Layered `Esc` (`handleGlobalEsc`): `Esc` closes the foreground panel first and leaves lyrics open; a second `Esc` then closes lyrics.
+  - Unlike the upstream **Auto Lyrics** plugin (which just reopens lyrics after a panel closes, with a flicker), this keeps lyrics continuously open underneath — no close/reopen cycle.
+
+  > Note: full-screen panels (`theme`, `plugins`) simply cover lyrics while open; lyrics state is preserved behind them and reappears unchanged on close.
 
 - **Expandable search results** (`src/search.js`, `src/state.js`, `src/terminal.js`)
   - Playlist/album results can be expanded with `→` or a click to browse their tracks inline (`←` / `Esc` collapses), then played with `Enter`.

@@ -49,7 +49,7 @@ function hideDjTag() {
 function openDjPanel() {
     if (!app.djPanelOpen) {
         app.djPrevPane = currentPane();
-        closeActivePanel();
+        closeActivePanel({ closeLyrics: true });
         app.djPanelOpen = true;
         document.body.classList.add("spotui-dj-panel");
     }

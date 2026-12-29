@@ -316,7 +316,7 @@ export async function execute(cmd, opts = {}) {
         return;
     }
 
-    if (command === "standby") { closeActivePanel(); await enterStandby(); return; }
+    if (command === "standby") { closeActivePanel({ closeLyrics: true }); await enterStandby(); return; }
     if (command === "help") { openHelpPanel(); return; }
     if (command === "about") { openAboutPanel(); return; }
     if (command === "playlist" || command === "list") { 
@@ -339,7 +339,7 @@ export async function execute(cmd, opts = {}) {
             }
         }
 
-        openPlaylistPanel({ keepLyrics: true }); return;
+        openPlaylistPanel(); return;
     }
     if (command === "add2list") { openAdd2listPanel(); return; }
     if (command === "queue") {
@@ -365,7 +365,7 @@ export async function execute(cmd, opts = {}) {
     }
 
     if (command === "search") {
-        closeActivePanel({ keepLyrics: true });
+        closeActivePanel();
         openSearchPanel(argText);
         return;
     }

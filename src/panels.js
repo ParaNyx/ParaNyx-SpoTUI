@@ -36,18 +36,27 @@ export function handleGlobalEsc(e) {
         return;
     }
     e.preventDefault();
-    // Panels drawn over the lyrics panel close first, leaving lyrics open
-    if (app.searchPanelOpen && app.lyricsPanelOpen) { closeSearchPanel(); return; }
-    if (app.playlistPanelOpen && app.lyricsPanelOpen) { closePlaylistPanel(); return; }
-    closeActivePanel();
+    // Panels drawn over the lyrics panel close first, leaving lyrics open;
+    // a second Esc (nothing else open) closes lyrics too.
+    if (app.searchPanelOpen) { closeSearchPanel(); return; }
+    if (app.playlistPanelOpen) { closePlaylistPanel(); return; }
+    if (app.helpPanelOpen) { setPanelState("spotui-help-panel", "spotui-help-panel", "helpPanelOpen", false); return; }
+    if (app.aboutPanelOpen) { setPanelState("spotui-about-panel", "spotui-about-panel", "aboutPanelOpen", false); return; }
+    if (app.pluginsPanelOpen) { setPanelState("spotui-plugins-panel", "spotui-plugins-panel", "pluginsPanelOpen", false); return; }
+    if (app.themePanelOpen) { closeThemePanel(); return; }
+    if (app.queuePanelOpen) { closeQueuePanel(); return; }
+    if (app.add2listPanelOpen) { closeAdd2listPanel(); return; }
+    closeActivePanel({ closeLyrics: true });
 }
 
-// Close all open panels (pass { keepLyrics: true } to leave the lyrics panel open underneath)
+// Close all open panels. Lyrics stays open underneath by default (panels are
+// drawn over it); pass { closeLyrics: true } for an explicit full close
+// (second Esc, standby, onboarding, DJ pane).
 export function closeActivePanel(opts = {}) {
     if (app.helpPanelOpen) setPanelState("spotui-help-panel", "spotui-help-panel", "helpPanelOpen", false);
     if (app.aboutPanelOpen) setPanelState("spotui-about-panel", "spotui-about-panel", "aboutPanelOpen", false);
     if (app.pluginsPanelOpen) setPanelState("spotui-plugins-panel", "spotui-plugins-panel", "pluginsPanelOpen", false);
-    if (!opts.keepLyrics && app.lyricsPanelOpen) closeLyricsPanel();
+    if (opts.closeLyrics && app.lyricsPanelOpen) closeLyricsPanel();
     if (app.playlistPanelOpen) closePlaylistPanel();
     if (app.add2listPanelOpen) closeAdd2listPanel();
     if (app.queuePanelOpen) closeQueuePanel();
@@ -174,7 +183,7 @@ export function closePlaylistPanel() {
 // Open playlist panel and load users playlists
 export async function openPlaylistPanel(opts = {}) {
     if (app.playlistPanelOpen) { closePlaylistPanel(); return; }
-    closeActivePanel({ keepLyrics: !!opts.keepLyrics });
+    closeActivePanel(opts.closeLyrics ? { closeLyrics: true } : {});
 
     try {
         app.playlists = (await getPlaylists()).filter((p) => p.name !== "DJ");

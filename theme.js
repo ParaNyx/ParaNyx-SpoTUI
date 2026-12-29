@@ -1531,7 +1531,7 @@
     }
     function openOnboardingPanel() {
         if (app.onboardingPanelOpen) return;
-        closeActivePanel();
+        closeActivePanel({ closeLyrics: true });
         app.onboardingPanelOpen = true;
         document.body.classList.add("spotui-onboarding-panel");
         const panel = document.getElementById("spotui-onboarding-panel");
@@ -3927,7 +3927,7 @@
             return;
         }
 
-        if (command === "standby") { closeActivePanel(); await enterStandby(); return; }
+        if (command === "standby") { closeActivePanel({ closeLyrics: true }); await enterStandby(); return; }
         if (command === "help") { openHelpPanel(); return; }
         if (command === "about") { openAboutPanel(); return; }
         if (command === "playlist" || command === "list") { 
@@ -3950,7 +3950,7 @@
                 }
             }
 
-            openPlaylistPanel({ keepLyrics: true }); return;
+            openPlaylistPanel(); return;
         }
         if (command === "add2list") { openAdd2listPanel(); return; }
         if (command === "queue") {
@@ -3976,7 +3976,7 @@
         }
 
         if (command === "search") {
-            closeActivePanel({ keepLyrics: true });
+            closeActivePanel();
             openSearchPanel(argText);
             return;
         }
@@ -4127,18 +4127,27 @@
             return;
         }
         e.preventDefault();
-        // Panels drawn over the lyrics panel close first, leaving lyrics open
-        if (app.searchPanelOpen && app.lyricsPanelOpen) { closeSearchPanel(); return; }
-        if (app.playlistPanelOpen && app.lyricsPanelOpen) { closePlaylistPanel(); return; }
-        closeActivePanel();
+        // Panels drawn over the lyrics panel close first, leaving lyrics open;
+        // a second Esc (nothing else open) closes lyrics too.
+        if (app.searchPanelOpen) { closeSearchPanel(); return; }
+        if (app.playlistPanelOpen) { closePlaylistPanel(); return; }
+        if (app.helpPanelOpen) { setPanelState("spotui-help-panel", "spotui-help-panel", "helpPanelOpen", false); return; }
+        if (app.aboutPanelOpen) { setPanelState("spotui-about-panel", "spotui-about-panel", "aboutPanelOpen", false); return; }
+        if (app.pluginsPanelOpen) { setPanelState("spotui-plugins-panel", "spotui-plugins-panel", "pluginsPanelOpen", false); return; }
+        if (app.themePanelOpen) { closeThemePanel(); return; }
+        if (app.queuePanelOpen) { closeQueuePanel(); return; }
+        if (app.add2listPanelOpen) { closeAdd2listPanel(); return; }
+        closeActivePanel({ closeLyrics: true });
     }
 
-    // Close all open panels (pass { keepLyrics: true } to leave the lyrics panel open underneath)
+    // Close all open panels. Lyrics stays open underneath by default (panels are
+    // drawn over it); pass { closeLyrics: true } for an explicit full close
+    // (second Esc, standby, onboarding, DJ pane).
     function closeActivePanel(opts = {}) {
         if (app.helpPanelOpen) setPanelState("spotui-help-panel", "spotui-help-panel", "helpPanelOpen", false);
         if (app.aboutPanelOpen) setPanelState("spotui-about-panel", "spotui-about-panel", "aboutPanelOpen", false);
         if (app.pluginsPanelOpen) setPanelState("spotui-plugins-panel", "spotui-plugins-panel", "pluginsPanelOpen", false);
-        if (!opts.keepLyrics && app.lyricsPanelOpen) closeLyricsPanel();
+        if (opts.closeLyrics && app.lyricsPanelOpen) closeLyricsPanel();
         if (app.playlistPanelOpen) closePlaylistPanel();
         if (app.add2listPanelOpen) closeAdd2listPanel();
         if (app.queuePanelOpen) closeQueuePanel();
@@ -4265,7 +4274,7 @@
     // Open playlist panel and load users playlists
     async function openPlaylistPanel(opts = {}) {
         if (app.playlistPanelOpen) { closePlaylistPanel(); return; }
-        closeActivePanel({ keepLyrics: !!opts.keepLyrics });
+        closeActivePanel(opts.closeLyrics ? { closeLyrics: true } : {});
 
         try {
             app.playlists = (await getPlaylists()).filter((p) => p.name !== "DJ");
@@ -5722,7 +5731,7 @@
     function openDjPanel() {
         if (!app.djPanelOpen) {
             app.djPrevPane = currentPane();
-            closeActivePanel();
+            closeActivePanel({ closeLyrics: true });
             app.djPanelOpen = true;
             document.body.classList.add("spotui-dj-panel");
         }
@@ -7559,12 +7568,19 @@ body.spotui-standby .Root__now-playing-bar {
     display: none !important;
 }
 
-/* Search / playlist drawn over the lyrics panel: lyrics is taken out of
-   flex flow (absolute, behind) so the panel keeps its exact normal
-   in-flow geometry — same margins, same 8px gap above the footer input —
-   instead of being squeezed or shifted. */
+/* Panels drawn over the lyrics panel: lyrics is taken out of flex flow
+   (absolute, behind) so the panel keeps its exact normal in-flow geometry
+   — same margins, same 8px gap above the footer input — instead of being
+   squeezed or shifted. Covers search, playlist, help, about, queue,
+   add2list, theme and plugins. */
 body.spotui-lyrics-panel.spotui-search-panel #spotui-lyrics,
-body.spotui-lyrics-panel.spotui-playlist-panel #spotui-lyrics {
+body.spotui-lyrics-panel.spotui-playlist-panel #spotui-lyrics,
+body.spotui-lyrics-panel.spotui-help-panel #spotui-lyrics,
+body.spotui-lyrics-panel.spotui-about-panel #spotui-lyrics,
+body.spotui-lyrics-panel.spotui-queue-panel #spotui-lyrics,
+body.spotui-lyrics-panel.spotui-add2list-panel #spotui-lyrics,
+body.spotui-lyrics-panel.spotui-theme-panel #spotui-lyrics,
+body.spotui-lyrics-panel.spotui-plugins-panel #spotui-lyrics {
     position: absolute;
     inset: 0;
     height: auto !important;
@@ -7573,7 +7589,16 @@ body.spotui-lyrics-panel.spotui-playlist-panel #spotui-lyrics {
 }
 
 body.spotui-lyrics-panel.spotui-search-panel #spotui-search-panel,
-body.spotui-lyrics-panel.spotui-playlist-panel #spotui-playlist-panel {
+body.spotui-lyrics-panel.spotui-playlist-panel #spotui-playlist-panel,
+body.spotui-lyrics-panel.spotui-about-panel #spotui-about-panel,
+body.spotui-lyrics-panel.spotui-theme-panel #spotui-theme-panel,
+body.spotui-lyrics-panel.spotui-plugins-panel #spotui-plugins-panel {
+    background: var(--panel-bg-color, #000);
+}
+
+body.spotui-lyrics-panel.spotui-help-panel .spotui-help-fieldset,
+body.spotui-lyrics-panel.spotui-add2list-panel #spotui-add2list-list,
+body.spotui-lyrics-panel.spotui-queue-panel #spotui-queue-list {
     background: var(--panel-bg-color, #000);
 }
 `;
