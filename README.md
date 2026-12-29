@@ -4,6 +4,8 @@ A modified build of [SpoTUI](https://github.com/SkenSMasteR/SpoTUI) 3.0.0 by **S
 
 SpoTUI is a terminal-inspired theme for Spotify, built for Spicetify. This fork keeps everything upstream and adds the changes below.
 
+> **Baseline look:** the red colour scheme used here (`#e82e51` family, custom bar on, native bar off, logo off) is based on the **Kurapika** preset from SpoTUI's built-in theme browser, created by **Daviihhh**. All credit for that look goes to Daviihhh — ParaNyx just started from it and tweaked the settings (panel/progress colours, lyrics animation, no wallpaper) to taste.
+
 ## What's different from upstream SpoTUI 3.0.0
 
 ### Code changes (in `theme.js` / `src/`)
@@ -52,9 +54,9 @@ Requires Spotify + [Spicetify](https://spicetify.app/) already installed and app
 
 To update later: overwrite the three files, run `spicetify apply`, restart Spotify.
 
-## Optional: ParaNyx red look
+## Optional: ParaNyx red look (based on Kurapika by Daviihhh)
 
-The bundle ships with upstream colours by default. To get ParaNyx's red look, run these in the SpoTUI command bar:
+The bundle ships with upstream colours by default. To get the red look used here — based on the **Kurapika** preset by **Daviihhh** (SpoTUI built-in theme browser), with ParaNyx's tweaks — run these in the SpoTUI command bar:
 
 ```
 tui -bar -bg #000000 -border #e82e51 -text #ffffff
@@ -84,5 +86,6 @@ Then copy the refreshed `theme.js` over your installed copy and run `spicetify a
 ## Credits & license
 
 - Original SpoTUI theme and codebase: **SkenS** — https://github.com/SkenSMasteR/SpoTUI
+- Baseline red look (Kurapika preset): **Daviihhh** — via SpoTUI's built-in theme browser
 - This modified build: **ParaNyx**
-- Licensed under the **GNU GPL v2** (see `LICENSE`), inherited from upstream. SpoTUI is free software with no warranty; redistributions must carry the license and credit the original author.
+- Licensed under the **GNU GPL v2** (see `LICENSE`), inherited from upstream. SpoTUI is free software with no warranty; redistributions must carry the license and credit the original authors.

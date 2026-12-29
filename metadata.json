@@ -8,9 +8,10 @@
   "version": "3.0.1",
   "authors": [
     "ParaNyx",
-    "SkenS"
+    "SkenS",
+    "Daviihhh"
   ],
-  "description": "ParaNyx's modified SpoTUI (based on upstream SpoTUI 3.0.0 by SkenS): search/playlist panels draw over the lyrics panel instead of closing it, expandable playlist/album search results, shuffle/repeat toggles in the custom bar, and the ParaNyx red look.",
+  "description": "ParaNyx's modified SpoTUI (based on upstream SpoTUI 3.0.0 by SkenS, red look based on the Kurapika preset by Daviihhh): search/playlist panels draw over the lyrics panel instead of closing it, expandable playlist/album search results, shuffle/repeat toggles in the custom bar, and the ParaNyx red look.",
   "entries": {
     "js": "theme.js",
     "css": "user.css"

@@ -1,6 +1,6 @@
 {
     "name": "ParaNyx-SpoTUI",
-    "description": "ParaNyx's modified SpoTUI (based on upstream SpoTUI 3.0.0 by SkenS): search/playlist panels draw over the lyrics panel, expandable search results, shuffle/repeat bar toggles, ParaNyx red look.",
+    "description": "ParaNyx's modified SpoTUI (based on upstream SpoTUI 3.0.0 by SkenS, red look based on the Kurapika preset by Daviihhh): search/playlist panels draw over the lyrics panel, expandable search results, shuffle/repeat bar toggles, ParaNyx red look.",
     "preview": "https://raw.githubusercontent.com/SkenSMasteR/SpoTUI/dba99b101cf4b2467f173042d7dfe13146bbc2bc/preview.gif",
     "usercss": "user.css",
     "schemes": "color.ini",
@@ -9,7 +9,8 @@
     "branch": "main",
     "authors": [
         { "name": "ParaNyx", "url": "https://github.com/ParaNyx" },
-        { "name": "SkenS", "url": "https://github.com/SkenSMasteR" }
+        { "name": "SkenS", "url": "https://github.com/SkenSMasteR" },
+        { "name": "Daviihhh", "url": "https://github.com/Daviihhh" }
     ],
     "tags": ["tui", "terminal", "cli", "red"]
 }
